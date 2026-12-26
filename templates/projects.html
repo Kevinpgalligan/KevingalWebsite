@@ -7,7 +7,7 @@
 
 <table class="bordered-centered-table">
 <tr><th>Name/link</th><th>Type</th><th>Description</th><th>More info</th></tr>
-{% for project in projects %}<tr><td><a href="{{project.link}}">{{project.name}}</a></td><td>{{proj_type_to_emoji(project.type)}}</td><td>{{project.description}}</td><td><a href="#{{project.id}}">goto</a></td>
+{% for project in projects %}<tr><td><a href="{{project.link}}">{{project.name}}</a></td><td>{{project.type}}</td><td>{{project.description}}</td><td><a href="#{{project.id}}">goto</a></td>
 {% endfor %}
 </table>
 

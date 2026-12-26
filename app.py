@@ -29,13 +29,6 @@ def full_url(path):
     # the website URL (https://blah.com or 127.0.0.1).
     return WEBSITE_URL + path
 
-def proj_type_to_emoji(t):
-    return {
-        "web": "web",
-        "desktop": "desktop",
-        "text": "text",
-    }.get(t, "BLAH")
-
 def url_to_linkname(url):
     m = re.search(r"https?://([^/]+)/", url)
     if not m:
@@ -65,7 +58,6 @@ app.config['FLATPAGES_EXTENSION_CONFIGS'] = {
     }
 }
 app.jinja_env.globals.update(full_url=full_url)
-app.jinja_env.globals.update(proj_type_to_emoji=proj_type_to_emoji)
 app.jinja_env.globals.update(url_to_linkname=url_to_linkname)
 pages = FlatPages(app)
 
